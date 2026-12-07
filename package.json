@@ -1,0 +1,17 @@
+{
+  "name": "nopim-marble",
+  "version": "1.0.0",
+  "description": "국어 3-2 4단원 높임 표현 부루마블 (QR 태블릿 접속, 모둠 실시간 게임)",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "firebase": "^10.14.1",
+    "qrcode-generator": "^2.0.4"
+  },
+  "type": "module"
+}
