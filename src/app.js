@@ -8,7 +8,7 @@ import {
 
 // ▼ (선택) Firebase 주소를 여기에 적어 두면, 선생님 화면에서 설정을 붙여넣지 않아도 됩니다.
 //   예: 'https://my-class-default-rtdb.asia-southeast1.firebasedatabase.app'
-const DEFAULT_DB_URL = '';
+const DEFAULT_DB_URL = 'https://nopim-9566d-default-rtdb.asia-southeast1.firebasedatabase.app';
 
 const $app = document.getElementById('app');
 const params = new URLSearchParams(location.search);
@@ -137,7 +137,7 @@ function teacherHome() {
       <button class="btn primary big" id="new">🏫 새 수업 방 만들기</button>
       ${prev ? `<button class="btn big" id="resume">↩️ ${esc(prev)}번 방 이어서 하기</button>` : ''}
       <div class="row small-row">
-        ${DEMO ? '<button class="btn ghost" id="exitdemo">연습 모드 끝내기</button>' : '<button class="btn ghost" id="reset">⚙️ Firebase 설정 바꾸기</button>'}
+        ${DEMO ? '<button class="btn ghost" id="exitdemo">연습 모드 끝내기</button>' : DEFAULT_DB_URL ? '<button class="btn ghost" id="trydemo">🧪 연습 모드</button>' : '<button class="btn ghost" id="reset">⚙️ Firebase 설정 바꾸기</button>'}
       </div>
     </div>
   </div>`;
@@ -160,6 +160,7 @@ function teacherHome() {
   };
   const r = document.getElementById('resume'); if (r) r.onclick = () => teacherRoom(prev);
   const x = document.getElementById('reset'); if (x) x.onclick = () => teacherSetup();
+  const td = document.getElementById('trydemo'); if (td) td.onclick = () => { location.href = `${location.pathname}?demo=1`; };
   const d = document.getElementById('exitdemo'); if (d) d.onclick = () => { location.href = location.pathname; };
 }
 
